@@ -1,4 +1,5 @@
 <?php
+
 /**
  * 2007-2020 PrestaShop and Contributors
  *
@@ -112,9 +113,9 @@ class Ps_Shoppingcart extends Module implements WidgetInterface
          */
         if (!empty($this->context->smarty->getTemplateVars('cart'))) {
             return $this->context->smarty->getTemplateVars('cart');
-        } else {
-            return (new CartPresenter())->present($this->context->cart);
         }
+
+        return (new CartPresenter())->present($this->context->cart);
     }
 
     /**
@@ -148,9 +149,9 @@ class Ps_Shoppingcart extends Module implements WidgetInterface
         $data = $this->getPresentedCart();
         $product = null;
         foreach ($data['products'] as $p) {
-            if ((int) $p['id_product'] == $id_product &&
-                (int) $p['id_product_attribute'] == $id_product_attribute &&
-                (int) $p['id_customization'] == $id_customization) {
+            if ((int) $p['id_product'] == $id_product
+                && (int) $p['id_product_attribute'] == $id_product_attribute
+                && (int) $p['id_customization'] == $id_customization) {
                 $product = $p;
                 break;
             }
@@ -176,7 +177,7 @@ class Ps_Shoppingcart extends Module implements WidgetInterface
             if ($ajax != 0 && $ajax != 1) {
                 $output .= $this->displayError($this->trans('Ajax: Invalid choice.', [], 'Modules.Shoppingcart.Admin'));
             } else {
-                Configuration::updateValue('PS_BLOCK_CART_AJAX', (int) ($ajax));
+                Configuration::updateValue('PS_BLOCK_CART_AJAX', (int) $ajax);
                 Tools::redirectAdmin($this->context->link->getAdminLink('AdminModules') . '&configure=' . $this->name . '&conf=6');
             }
         }

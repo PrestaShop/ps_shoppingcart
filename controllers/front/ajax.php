@@ -1,4 +1,5 @@
 <?php
+
 /**
  * 2007-2020 PrestaShop and Contributors
  *
@@ -23,6 +24,11 @@ class Ps_ShoppingcartAjaxModuleFrontController extends ModuleFrontController
      * @var bool
      */
     public $ssl = true;
+
+    /**
+     * @var Ps_Shoppingcart
+     */
+    public $module;
 
     /**
      * @see FrontController::initContent()
