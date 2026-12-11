@@ -26,6 +26,11 @@ class Ps_ShoppingcartAjaxModuleFrontController extends ModuleFrontController
     public $ssl = true;
 
     /**
+     * @var Ps_Shoppingcart
+     */
+    public $module;
+
+    /**
      * @see FrontController::initContent()
      *
      * @return void
